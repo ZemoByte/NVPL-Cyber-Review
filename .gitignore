@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+fixed_app/users.db
+.DS_Store

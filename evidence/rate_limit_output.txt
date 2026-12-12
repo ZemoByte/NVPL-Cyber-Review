@@ -1,0 +1,27 @@
+NVPL-01 · Brute-force / rate-limiting test
+----------------------------------------------------------------
+Target : POST http://localhost:3000/rest/user/login
+Account: admin@juice-sh.op
+Test   : 300 consecutive wrong passwords (sequential)
+----------------------------------------------------------------
+  [ 50/300]  HTTP 401   throttled so far:   0   elapsed:   1.5s
+  [100/300]  HTTP 401   throttled so far:   0   elapsed:   2.6s
+  [150/300]  HTTP 401   throttled so far:   0   elapsed:   3.6s
+  [200/300]  HTTP 401   throttled so far:   0   elapsed:   4.7s
+  [250/300]  HTTP 401   throttled so far:   0   elapsed:   5.6s
+  [300/300]  HTTP 401   throttled so far:   0   elapsed:   6.9s
+----------------------------------------------------------------
+Result:
+  Total attempts          : 300
+  Elapsed                 : 6.9 s
+  Effective rate          : 43.3 attempts/s  (~2,601/min)
+  HTTP 401 (rejected)     : 300
+  HTTP 429 (throttled)    : 0
+  Account lockout         : none
+  CAPTCHA / challenge     : none
+  Retry-After header      : (absent)
+  X-RateLimit-* headers   : (absent)
+----------------------------------------------------------------
+[+] Correct password after the flood: HTTP 200 — account is NOT locked
+[!] Conclusion: unlimited password guesses are accepted.
+    An attacker at 1,000 guesses/min would not be stopped.
